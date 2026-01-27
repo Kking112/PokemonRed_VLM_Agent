@@ -1,0 +1,92 @@
+# Default configuration for Pokemon HRL Agent
+
+manager:
+  model: "google/gemma-2-12b-it"
+  trigger_steps: 64
+  trigger_on_events: true
+  instruction_granularity: "mid"  # low, mid, high, adaptive
+  frozen: false
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  quantization: "4bit"
+  max_seq_length: 2048
+  temperature: 0.7
+  top_p: 0.9
+
+worker:
+  model: "liquid/lfm-2.5-vl-1.2b"
+  action_chunk_size: 1
+  observation_format: "stacked_frames_text"
+  num_actions: 7
+  temperature: 1.0
+  deterministic: false
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  quantization: "4bit"
+  max_seq_length: 2048
+
+environment:
+  server_url: "http://localhost:8000"
+  trigger_steps: 64
+  trigger_on_events: true
+  manager_obs_format: "single_frame_text"
+  worker_obs_format: "stacked_frames_text"
+  frame_stack_size: 4
+  hp_critical_threshold: 0.25
+  hp_recovery_threshold: 0.3
+  exploration_threshold: 20
+
+manager_rewards:
+  exploration_weight: 0.02
+  badge_weight: 5.0
+  level_weight: 1.0
+  event_weight: 0.1
+  reward_scale: 1.0
+
+worker_rewards:
+  instruction_success_weight: 1.0
+  progress_weight: 0.1
+  efficiency_weight: 0.01
+  movement_reward: 1.0
+  navigation_reward: 2.0
+  interaction_reward: 1.5
+  partial_reward_multiplier: 0.3
+  reward_scale: 1.0
+
+training:
+  num_episodes: 1000
+  max_steps_per_episode: 10000
+  update_frequency: 2048
+  save_frequency: 10
+  train_manager: true
+  manager_update_frequency: 10
+  eval_frequency: 50
+  eval_episodes: 5
+  log_frequency: 1
+  use_wandb: true
+  wandb_project: "pokemon-hrl-agent"
+  wandb_run_name: null
+  checkpoint_dir: "./checkpoints"
+  save_best_only: false
+
+ppo:
+  learning_rate: 1.0e-5
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_vf: null
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  num_epochs: 4
+  batch_size: 32
+  use_trl: true
+
+curriculum:
+  enabled: true
+  start_level: 1
+  level_steps: 5000
+  success_threshold: 0.7
+  auto_advance: true

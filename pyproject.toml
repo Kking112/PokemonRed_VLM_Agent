@@ -1,0 +1,40 @@
+[project]
+name = "pokemon-hrl-agent"
+version = "0.1.0"
+description = "Hierarchical Reinforcement Learning Agent for Pokemon Red with VLMs"
+readme = "README.md"
+requires-python = ">=3.13, <3.14"
+dependencies = [
+    "torch>=2.5.0",
+    "transformers>=5.0.0",
+    "unsloth",
+    "trl>=0.12.0",
+    "peft>=0.14.0",
+    "wandb",
+    "pydantic>=2.0",
+    "pyyaml",
+    "pillow",
+    "numpy",
+    "click>=8.0",
+    "accelerate",
+    "bitsandbytes",
+    "scipy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "ruff",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []
+
+[tool.uv.sources]
+pokemonred-env = { path = "../OpenEnv_Challenge/Pokemon_Red_OpenEnv/pokemonred_env", editable = true }
